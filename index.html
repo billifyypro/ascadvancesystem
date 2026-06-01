@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ASC Jewellers | Enterprise Pay Manager</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & VARIABLES
+           ========================================================================== */
+        :root {
+            /* Light Theme Palette - SaaS Grade */
+            --color-bg: #f8fafc;
+            --color-surface: #ffffff;
+            --color-surface-hover: #f1f5f9;
+            --color-primary: #0f172a;
+            --color-primary-hover: #1e293b;
+            --color-primary-light: #e2e8f0;
+            --color-text-main: #0f172a;
+            --color-text-muted: #64748b;
+            --color-border: #e2e8f0;
+            
+            /* Status Colors */
+            --color-success: #059669;
+            --color-success-bg: #ecfdf5;
+            --color-danger: #dc2626;
+            --color-danger-bg: #fef2f2;
+            --color-whatsapp: #25D366;
+            --color-whatsapp-hover: #1da851;
+            --color-whatsapp-bg: #dcf8c6;
+            --color-info: #3b82f6;
+            --color-info-bg: #eff6ff;
+            
+            /* Shadows & Effects */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-blur: blur(12px);
+            
+            /* Layout */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            /* Dark Theme Palette */
+            --color-bg: #0f172a;
+            --color-surface: #1e293b;
+            --color-surface-hover: #334155;
+            --color-primary: #38bdf8;
+            --color-primary-hover: #7dd3fc;
+            --color-primary-light: rgba(56, 189, 248, 0.15);
+            --color-text-main: #f8fafc;
+            --color-text-muted: #94a3b8;
+            --color-border: #334155;
+            
+            --color-success: #10b981;
+            --color-success-bg: rgba(16, 185, 129, 0.1);
+            --color-danger: #ef4444;
+            --color-danger-bg: rgba(239, 68, 68, 0.1);
+            --color-whatsapp-bg: rgba(37, 211, 102, 0.15);
+            --color-info: #60a5fa;
+            --color-info-bg: rgba(59, 130, 246, 0.1);
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+            --glass-bg: rgba(30, 41, 59, 0.85);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--color-bg); color: var(--color-text-main); line-height: 1.6; transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+        /* ==========================================================================
+           3. LAYOUT & NAVIGATION
+           ========================================================================== */
+        .app-header {
+            background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-main);
+        }
+        .brand i { color: var(--color-primary); font-size: 24px; }
+
+        .menu-toggle {
+            background: none; border: none; color: var(--color-text-main); cursor: pointer;
+            padding: 8px; border-radius: var(--radius-sm); transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .menu-toggle:hover { background-color: var(--color-surface-hover); }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute; top: 72px; right: 24px; background: var(--color-surface);
+            border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+            width: 260px; display: flex; flex-direction: column; z-index: 200; overflow: auto;
+            transform-origin: top right; transform: scale(0.95); opacity: 0; pointer-events: none; transition: var(--transition);
+            max-height: 80vh;
+        }
+        .dropdown-menu.active { transform: scale(1); opacity: 1; pointer-events: auto; }
+        
+        .menu-item {
+            padding: 16px 20px; display: flex; align-items: center; gap: 14px; color: var(--color-text-main);
+            font-weight: 500; font-size: 0.95rem; cursor: pointer; transition: var(--transition);
+            border-bottom: 1px solid var(--color-border); background: transparent; border-top: none; border-left: none; border-right: none; text-align: left; width: 100%;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item i { font-size: 20px; color: var(--text-muted); width: 24px; text-align: center; transition: var(--transition); }
+        .menu-item:hover { background-color: var(--color-surface-hover); color: var(--color-primary); padding-left: 24px; }
+        .menu-item:hover i { color: var(--color-primary); }
+
+        .menu-divider {
+            height: 1px; background-color: var(--color-border); margin: 4px 0;
+        }
+
+        /* Views */
+        .view-section { display: none; padding: 40px 24px; max-width: 860px; margin: 0 auto; animation: fadeSlideUp 0.4s ease forwards; }
+        .view-section.active { display: block; }
+        .view-header { margin-bottom: 32px; }
+        .view-title { font-size: 1.85rem; font-weight: 800; display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px; margin-bottom: 8px;}
+        .view-subtitle { color: var(--color-text-muted); font-size: 0.95rem; font-weight: 400; }
+
+        /* ==========================================================================
+           4. COMPONENTS
+           ========================================================================== */
+        /* Cards */
+        .card {
+            background: var(--color-surface); padding: 32px; border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border); box-shadow: var(--shadow-md);
+        }
+
+        /* Forms */
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-input {
+            width: 100%; padding: 14px 16px; background: var(--color-bg); border: 1px solid var(--color-border);
+            border-radius: var(--radius-md); color: var(--color-text-main); font-size: 1rem; outline: none; transition: var(--transition);
+        }
+        .form-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 4px var(--color-primary-light); background: var(--color-surface); }
+        .form-input::placeholder { color: var(--color-text-muted); opacity: 0.6; }
+
+        /* Search Bar & Autocomplete */
+        .search-wrapper { position: relative; margin-bottom: 32px; }
+        .search-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); font-size: 20px; }
+        .search-wrapper .form-input { padding-left: 48px; background: var(--color-surface); border-color: var(--color-border); box-shadow: var(--shadow-sm); }
+        
+        .autocomplete-list {
+            position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+            max-height: 250px; overflow-y: auto; z-index: 50; display: none;
+        }
+        .autocomplete-item {
+            padding: 16px; cursor: pointer; border-bottom: 1px solid var(--color-border);
+            display: flex; justify-content: space-between; align-items: center; transition: var(--transition);
+        }
+        .autocomplete-item:last-child { border-bottom: none; }
+        .autocomplete-item:hover { background: var(--color-surface-hover); padding-left: 20px; }
+        .auto-name { font-weight: 600; color: var(--color-text-main); }
+        .auto-phone { font-size: 0.85rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 4px; }
+
+        /* Buttons */
+        .btn {
+            width: 100%; padding: 14px 24px; background: var(--color-primary); color: #fff;
+            border: none; border-radius: var(--radius-md); font-weight: 600; font-size: 1rem;
+            cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px;
+            transition: var(--transition); position: relative; overflow: hidden;
+        }
+        body.dark-mode .btn { color: #0f172a; }
+        .btn:hover { background: var(--color-primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn:active { transform: translateY(0); }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        
+        .btn-outline { background: transparent; border: 1px solid var(--color-border); color: var(--color-text-main); }
+        body.dark-mode .btn-outline { color: var(--color-text-main); border-color: var(--color-border); }
+        .btn-outline:hover { background: var(--color-surface-hover); border-color: var(--color-text-main); }
+        
+        .btn-success { background: var(--color-success); color: white; }
+        .btn-success:hover { background: #047857; }
+
+        .btn-sm { width: auto; padding: 10px 16px; font-size: 0.9rem; flex: 1; }
+
+        /* Action Buttons (Edit/Delete) */
+        .action-group { display: flex; gap: 12px; margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 16px; }
+        .btn-action {
+            flex: 1; padding: 10px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; border: none; display: flex; justify-content: center; align-items: center; gap: 8px; transition: var(--transition);
+        }
+        .btn-edit { background: var(--color-primary-light); color: var(--color-primary); }
+        body.dark-mode .btn-edit { color: var(--color-primary); }
+        .btn-edit:hover { filter: brightness(0.95); transform: translateY(-1px); }
+        
+        .btn-delete { background: var(--color-danger-bg); color: var(--color-danger); }
+        .btn-delete:hover { background: var(--color-danger); color: white; transform: translateY(-1px); }
+
+        /* ==========================================================================
+           5. DASHBOARD & DATA DISPLAYS
+           ========================================================================== */
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .metric-card {
+            background: var(--color-surface); padding: 24px; border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .metric-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--color-primary); }
+        .metric-card.success::before { background: var(--color-success); }
+        .metric-card.info::before { background: var(--color-info); }
+        .metric-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        
+        .metric-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .metric-label { font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+        .metric-icon { font-size: 24px; color: var(--color-primary); background: var(--color-primary-light); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); }
+        .success .metric-icon { color: var(--color-success); background: var(--color-success-bg); }
+        .info .metric-icon { color: var(--color-info); background: var(--color-info-bg); }
+        .metric-value { font-size: 2.25rem; font-weight: 800; color: var(--color-text-main); line-height: 1; }
+
+        /* Client Cards */
+        .list-container { display: flex; flex-direction: column; gap: 16px; }
+        .data-card {
+            background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+            padding: 24px; box-shadow: var(--shadow-sm); transition: var(--transition);
+        }
+        .data-card:hover { box-shadow: var(--shadow-md); border-color: var(--color-text-muted); }
+        
+        .dc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .dc-info h3 { font-weight: 700; font-size: 1.25rem; color: var(--color-text-main); margin-bottom: 6px; }
+        .dc-meta { font-size: 0.9rem; color: var(--color-text-muted); display: flex; align-items: center; gap: 6px; font-weight: 500; }
+        .dc-badge { font-size: 0.75rem; background: var(--color-bg); padding: 6px 12px; border-radius: 20px; color: var(--color-text-muted); font-weight: 600; border: 1px solid var(--color-border); white-space: nowrap; }
+        
+        .dc-finance { background: var(--color-bg); padding: 16px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--color-border); }
+        .dc-finance-val { font-weight: 800; font-size: 1.5rem; color: var(--color-success); }
+
+        /* Receipt List Item */
+        .receipt-card {
+            display: flex; justify-content: space-between; align-items: center; background: var(--color-surface);
+            border: 1px solid var(--color-border); padding: 20px 24px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm); transition: var(--transition); gap: 20px;
+        }
+        .receipt-card:hover { box-shadow: var(--shadow-md); transform: translateX(4px); border-left: 4px solid var(--color-primary); }
+        
+        .rc-details h4 { margin: 0 0 8px 0; font-size: 1.15rem; font-weight: 700; color: var(--color-text-main); }
+        .rc-details p { margin: 0; font-size: 0.9rem; color: var(--color-text-muted); display: flex; gap: 12px; align-items: center; font-weight: 500; }
+        
+        .rc-actions { display: flex; gap: 12px; }
+        .rc-btn {
+            width: 52px; height: 52px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center;
+            border: none; cursor: pointer; transition: var(--transition); font-size: 1.35rem; position: relative;
+        }
+        
+        /* PDF Button */
+        .rc-btn-pdf { background: var(--color-primary-light); color: var(--color-primary); }
+        body.dark-mode .rc-btn-pdf { color: var(--color-primary); }
+        .rc-btn-pdf:hover { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        body.dark-mode .rc-btn-pdf:hover { color: #0f172a; }
+        
+        /* WhatsApp Button */
+        .rc-btn-wa { background: var(--color-whatsapp-bg); color: var(--color-whatsapp); }
+        .rc-btn-wa:hover { background: var(--color-whatsapp); color: white; box-shadow: 0 8px 16px rgba(37, 211, 102, 0.25); transform: translateY(-2px); }
+
+        /* Empty States */
+        .empty-state { text-align: center; padding: 60px 20px; border: 2px dashed var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); margin-top: 20px; }
+        .empty-state i { font-size: 48px; color: var(--color-text-muted); opacity: 0.5; margin-bottom: 16px; }
+        .empty-state h3 { font-weight: 600; color: var(--color-text-main); font-size: 1.25rem; margin-bottom: 8px; }
+        .empty-state p { font-size: 0.95rem; color: var(--color-text-muted); }
+
+        /* ==========================================================================
+           6. DETAIL HISTORY & TIMELINE
+           ========================================================================== */
+        .detail-profile-card {
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg); padding: 32px; margin-bottom: 32px;
+            box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center;
+        }
+        .dp-info h3 { font-size: 1.5rem; font-weight: 800; color: var(--color-text-main); margin-bottom: 8px; }
+        .dp-info p { display: flex; align-items: center; gap: 8px; color: var(--color-text-muted); font-weight: 500; }
+        .dp-total { text-align: right; }
+        .dp-total span { display: block; font-size: 0.85rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+        .dp-total strong { font-size: 2rem; color: var(--color-success); font-weight: 800; }
+
+        .timeline-container { position: relative; padding-left: 32px; margin-top: 20px; }
+        .timeline-container::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 11px;
+            width: 2px; background: var(--color-border); border-radius: 2px;
+        }
+        .timeline-item { position: relative; margin-bottom: 32px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -32px; top: 2px; width: 24px; height: 24px;
+            border-radius: 50%; background: var(--color-surface); border: 4px solid var(--color-primary);
+            z-index: 2; box-shadow: 0 0 0 4px var(--color-bg);
+        }
+        .timeline-item.addition .timeline-dot { border-color: var(--color-success); }
+        .timeline-item.deduction .timeline-dot { border-color: var(--color-danger); }
+        
+        .timeline-content {
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
+        }
+        .tl-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px; }
+        .tl-date { font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .tl-action { font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tl-action.initial { background: var(--color-primary-light); color: var(--color-primary); }
+        .tl-action.add { background: var(--color-success-bg); color: var(--color-success); }
+        .tl-action.deduct { background: var(--color-danger-bg); color: var(--color-danger); }
+        
+        .tl-body { display: flex; justify-content: space-between; align-items: center; }
+        .tl-amount-change span { display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 4px; }
+        .tl-amount-change strong { font-size: 1.25rem; font-weight: 700; color: var(--color-text-main); }
+        .timeline-item.addition .tl-amount-change strong { color: var(--color-success); }
+        .timeline-item.deduction .tl-amount-change strong { color: var(--color-danger); }
+        
+        .tl-balance { text-align: right; }
+        .tl-balance span { display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 4px; }
+        .tl-balance strong { font-size: 1.1rem; font-weight: 700; color: var(--color-text-main); }
+
+        /* ==========================================================================
+           7. MODALS & ANIMATIONS
+           ========================================================================== */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 300;
+            justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-box {
+            background: var(--color-surface); width: 100%; max-width: 440px; padding: 32px;
+            border-radius: var(--radius-xl); transform: scale(0.95) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-modal); border: 1px solid var(--color-border);
+        }
+        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+        
+        .modal-header h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; color: var(--color-text-main); }
+        .modal-header p { font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 24px; line-height: 1.5; }
+        .modal-footer { display: flex; gap: 16px; margin-top: 32px; }
+
+        /* Bottom Sheet for Mobile */
+        @media (max-width: 600px) {
+            .modal-bottom { align-items: flex-end; padding: 0; }
+            .modal-bottom .modal-box { border-radius: 24px 24px 0 0; transform: translateY(100%); margin: 0 auto; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+            .modal-overlay.active.modal-bottom .modal-box { transform: translateY(0); }
+        }
+
+        @keyframes fadeSlideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        /* Premium SVG Tick Animation */
+        .anim-container { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 24px; }
+        .checkmark { width: 72px; height: 72px; border-radius: 50%; display: block; stroke-width: 3; stroke: var(--color-success); stroke-miterlimit: 10; margin: 10px auto; box-shadow: inset 0px 0px 0px var(--color-success); animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both; }
+        .checkmark__circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 3; stroke-miterlimit: 10; stroke: var(--color-success); fill: none; animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+        .checkmark__check { transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48; stroke: white; stroke-width: 4; animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards; }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 50px var(--color-success); } }
+
+        .fa-spin { animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Toast */
+        .toast-box { padding: 32px 48px; border-radius: var(--radius-xl); text-align: center; max-width: 300px; }
+        .toast-box i { font-size: 56px; color: var(--color-success); margin-bottom: 16px; }
+        .toast-box h3 { font-size: 1.25rem; font-weight: 700; color: var(--color-text-main); }
+
+        /* ==========================================================================
+           8. PDF RENDER TEMPLATE (Hidden)
+           ========================================================================== */
+        .pdf-render-zone { position: absolute; left: -9999px; top: -9999px; width: 794px; z-index: -999; overflow: hidden; }
+        .receipt-pdf { background: #ffffff !important; color: #000000 !important; padding: 56px; box-sizing: border-box; width: 100%; font-family: 'Inter', sans-serif; }
+        .rt-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #e2e8f0; padding-bottom: 24px; margin-bottom: 40px; }
+        .rt-logo { font-size: 32px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px;}
+        .rt-title { font-size: 24px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 4px; }
+        .rt-details { display: flex; justify-content: space-between; margin-bottom: 48px; gap: 24px; }
+        .rt-box { background: #f8fafc; padding: 24px; border-radius: 12px; width: 48%; border: 1px solid #e2e8f0; }
+        .rt-box h4 { margin-bottom: 12px; color: #64748b; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-top: 0; font-weight: 700;}
+        .rt-box p { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #0f172a; }
+        .rt-amount { border: 2px solid #e2e8f0; background: #ffffff; padding: 40px; border-radius: 16px; text-align: center; margin-bottom: 48px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .rt-amount p { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; color: #64748b; font-weight: 700; }
+        .rt-amount h2 { font-size: 48px; font-weight: 800; margin: 0; color: #0f172a; letter-spacing: -1px; }
+        .rt-amount-note { font-size: 13px; color: #64748b; margin-top: 16px; font-weight: 500; font-style: italic;}
+        .rt-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; }
+        .rt-stamp { width: 120px; height: 120px; border: 3px solid #cbd5e1; color: #cbd5e1; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 24px; transform: rotate(-15deg); opacity: 0.7; letter-spacing: 2px;}
+        .rt-disclaimer { text-align: center; margin-top: 60px; font-size: 11px; color: #94a3b8; letter-spacing: 0.5px; border-top: 1px solid #e2e8f0; padding-top: 16px;}
+
+        /* ==========================================================================
+           9. RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 600px) {
+            .receipt-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px;}
+            .rc-actions { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;}
+            .rc-btn { width: 100%; height: 48px; }
+            .dc-header { flex-direction: column; gap: 12px; }
+            .dc-badge { align-self: flex-start; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .view-section { padding: 32px 16px; }
+            .detail-profile-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .dp-total { text-align: left; border-top: 1px solid var(--color-border); padding-top: 16px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="brand" onclick="App.navigate('dashboard')">
+            <i class="material-icons-round">diamond</i> ASC Jewellers
+        </div>
+        <button class="menu-toggle" id="btnMenuToggle" aria-label="Menu">
+            <i class="material-icons-round">menu</i>
+        </button>
+
+        <nav class="dropdown-menu" id="dropdownMenu">
+            <button class="menu-item" onclick="App.navigate('add')">
+                <i class="material-icons-round">person_add</i> Add Advance
+            </button>
+            <button class="menu-item" onclick="App.navigate('history')">
+                <i class="material-icons-round">manage_search</i> Search & History
+            </button>
+            <button class="menu-item" onclick="App.navigate('detail-history')">
+                <i class="material-icons-round">history_edu</i> Detail History
+            </button>
+            <button class="menu-item" onclick="App.navigate('receipt')">
+                <i class="material-icons-round">receipt_long</i> Receipts Manager
+            </button>
+            <button class="menu-item" onclick="App.toggleTheme()">
+                <i class="material-icons-round">dark_mode</i> Toggle Theme
+            </button>
+            
+            <div class="menu-divider"></div>
+            
+            <button class="menu-item" onclick="App.exportData()">
+                <i class="material-icons-round">cloud_download</i> Export Backup (JSON)
+            </button>
+            <button class="menu-item" onclick="document.getElementById('importFileInput').click()">
+                <i class="material-icons-round">cloud_upload</i> Import Data (JSON)
+            </button>
+            <button class="menu-item" onclick="App.clearAllData()" style="color: var(--color-danger);">
+                <i class="material-icons-round" style="color: var(--color-danger);">delete_sweep</i> Clear All Data
+            </button>
+        </nav>
+    </header>
+    
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <main id="view-dashboard" class="view-section active">
+        <div class="view-header">
+            <h2 class="view-title">Dashboard Overview</h2>
+            <p class="view-subtitle">High-level financial metrics and client statistics.</p>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-label">Total Clients</span>
+                    <div class="metric-icon"><i class="material-icons-round">people_alt</i></div>
+                </div>
+                <div class="metric-value" id="dashClientsCount">0</div>
+            </div>
+            <div class="metric-card success">
+                <div class="metric-header">
+                    <span class="metric-label">Total Advance Received</span>
+                    <div class="metric-icon"><i class="material-icons-round">account_balance_wallet</i></div>
+                </div>
+                <div class="metric-value" id="dashTotalAmount" style="color: var(--color-success);">₹0</div>
+            </div>
+            <div class="metric-card info">
+                <div class="metric-header">
+                    <span class="metric-label">Storage Balance Status</span>
+                    <div class="metric-icon"><i class="material-icons-round">storage</i></div>
+                </div>
+                <div class="metric-value" id="dashStorageValue" style="font-size: 1.6rem; font-weight: 800; padding-top: 4px;">0% Used</div>
+                <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 4px; font-weight: 500;" id="dashStorageRemaining">Remaining space details loading...</div>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="App.navigate('add')">
+            <i class="material-icons-round">add_circle_outline</i> Naya Advance Add Karein
+        </button>
+    </main>
+
+    <main id="view-add" class="view-section">
+        <div class="view-header">
+            <h2 class="view-title"><i class="material-icons-round" style="color: var(--color-primary);">person_add</i> Add Advance Record</h2>
+            <p class="view-subtitle">Register a new client and log their initial advance payment.</p>
+        </div>
+        
+        <div class="card">
+            <form id="formAddClient">
+                <div class="form-group">
+                    <label class="form-label">Client Name</label>
+                    <input type="text" id="inputClientName" class="form-input" placeholder="Enter client's full name" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" id="inputClientPhone" class="form-input" placeholder="10-digit phone number" required pattern="[0-9]{10,12}" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Advance Amount Received (₹)</label>
+                    <input type="number" id="inputClientAdvance" class="form-input" placeholder="e.g. 5000" required min="1">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label class="form-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; text-transform: none;">
+                        <input type="checkbox" id="chkAutoCalculateGold" style="width: 18px; height: 18px; cursor: pointer;">
+                        <span>Auto Calculate gold</span>
+                    </label>
+                </div>
+                <div id="goldCalcFields" style="display: none; padding: 20px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 24px;">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label">Gold Rate (₹ per 10 Grams)</label>
+                        <input type="number" id="inputGoldRate" class="form-input" placeholder="Enter current gold rate for 10g" min="1">
+                    </div>
+                    <div style="font-size: 0.95rem; font-weight: 700; color: var(--color-success); display: flex; align-items: center; gap: 6px;">
+                        <i class="material-icons-round" style="font-size: 20px;">layers</i>
+                        Gold Made: <span id="lblCalculatedGold">0.000</span> g
+                    </div>
+                </div>
+
+                <button type="submit" class="btn"><i class="material-icons-round">save</i> Save Advance Details</button>
+            </form>
+        </div>
+    </main>
+
+    <main id="view-history" class="view-section">
+        <div class="view-header">
+            <h2 class="view-title"><i class="material-icons-round" style="color: var(--color-primary);">manage_search</i> Client History</h2>
+            <p class="view-subtitle">Search, edit, or remove client advance records.</p>
+        </div>
+        
+        <div class="search-wrapper">
+            <i class="material-icons-round">search</i>
+            <input type="text" id="searchHistory" class="form-input" placeholder="Search by client name or phone number...">
+        </div>
+        <div id="containerHistory" class="list-container"></div>
+    </main>
+
+    <main id="view-detail-history" class="view-section">
+        <div class="view-header">
+            <h2 class="view-title"><i class="material-icons-round" style="color: var(--color-primary);">history_edu</i> A-Z Detail History</h2>
+            <p class="view-subtitle">Search a client to view their complete payment timeline and history.</p>
+        </div>
+
+        <div class="search-wrapper">
+            <i class="material-icons-round">search</i>
+            <input type="text" id="searchDetailInput" class="form-input" placeholder="Type name or number to get suggestions..." autocomplete="off">
+            <div id="autocompleteDropdown" class="autocomplete-list"></div>
+        </div>
+
+        <div id="detailContainer" style="display: none;"></div>
+        
+        <div id="detailEmptyState" class="empty-state">
+            <i class="material-icons-round">person_search</i>
+            <h3>Find a Client</h3>
+            <p>Search above to view their complete A-Z advance history details.</p>
+        </div>
+    </main>
+
+    <main id="view-receipt" class="view-section">
+        <div class="view-header">
+            <h2 class="view-title"><i class="material-icons-round" style="color: var(--color-primary);">receipt_long</i> Manage Receipts</h2>
+            <p class="view-subtitle">Generate professional PDF receipts or share them directly via WhatsApp.</p>
+        </div>
+        
+        <div class="search-wrapper">
+            <i class="material-icons-round">search</i>
+            <input type="text" id="searchReceipts" class="form-input" placeholder="Search client to generate receipt...">
+        </div>
+        <div id="containerReceipts" class="list-container"></div>
+    </main>
+
+    <div class="modal-overlay modal-bottom" id="modalUpdate">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Update Advance Amount</h3>
+                <p>Modify the total advance amount received from this client.</p>
+            </div>
+            <form id="formUpdateClient">
+                <input type="hidden" id="updateClientId">
+                <div class="form-group">
+                    <label class="form-label">New Total Advance (₹)</label>
+                    <input type="number" id="updateClientAdvance" class="form-input" required min="0">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="UI.closeModal('modalUpdate')">Cancel</button>
+                    <button type="submit" class="btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalConfirmPdf">
+        <div class="modal-box" style="text-align: center;">
+            <div style="font-size: 64px; color: var(--color-danger); margin-bottom: 24px;">
+                <i class="material-icons-round">picture_as_pdf</i>
+            </div>
+            <div class="modal-header">
+                <h3>Download PDF Receipt?</h3>
+                <p>Are you sure you want to generate and download a standard PDF receipt for <strong id="lblConfirmPdfName" style="color: var(--color-text-main);"></strong>?</p>
+            </div>
+            <div class="modal-footer" style="justify-content: center;">
+                <button class="btn btn-outline" onclick="UI.closeModal('modalConfirmPdf')">Cancel</button>
+                <button class="btn btn-success" id="btnExecutePdf" onclick="App.executePdfDownload()">
+                    <i class="material-icons-round">download</i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalAnimSuccess">
+        <div class="modal-box" style="text-align: center; padding: 48px 32px;">
+            <div class="anim-container" id="svgContainer">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            <h3 style="margin-bottom: 12px; font-size: 1.5rem; font-weight: 700;">Action Successful!</h3>
+            <p style="font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 32px;" id="lblAnimSuccessMsg">The PDF has been generated successfully.</p>
+            <button class="btn" onclick="UI.closeModal('modalAnimSuccess')">Continue</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalSimpleToast">
+        <div class="modal-box toast-box">
+            <i class="material-icons-round">check_circle</i>
+            <h3 id="lblToastMsg">Saved Successfully!</h3>
+        </div>
+    </div>
+
+    <div class="pdf-render-zone">
+        <div id="templatePdfReceipt" class="receipt-pdf">
+            <div class="rt-header">
+                <div class="rt-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/></svg>
+                    ASC Jewellers
+                </div>
+                <div class="rt-title">Receipt</div>
+            </div>
+            <div class="rt-details">
+                <div class="rt-box">
+                    <h4>Client Details</h4>
+                    <p id="rtName">Name</p>
+                    <p id="rtPhone" style="font-weight: 600; color: #64748b; font-size: 14px;">+91 0000000000</p>
+                </div>
+                <div class="rt-box" style="text-align: right;">
+                    <h4>Receipt Information</h4>
+                    <p style="font-size: 14px; margin-bottom: 8px;">Date: <span id="rtDate" style="font-weight: 600; color: #000;">DD/MM/YYYY</span></p>
+                    <p style="font-size: 14px;">Ref ID: <span id="rtId" style="font-weight: 600; color: #000;">CLN-1234</span></p>
+                </div>
+            </div>
+            <div class="rt-amount">
+                <p>Advance Amount Received</p>
+                <h2 id="rtAmount">₹0.00</h2>
+                <p class="rt-amount-note">Note: This advance payment will be adjusted against the final jewellery invoice. Non-refundable as per store policy.</p>
+                
+                <div id="rtGoldDetailsRow" style="margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 20px; display: none;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+                        <thead>
+                            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                <th style="padding: 10px 12px; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Amount Paid</th>
+                                <th style="padding: 10px 12px; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Gold Rate (per 10g)</th>
+                                <th style="padding: 10px 12px; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Gold Made</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="rtGoldAmount" style="padding: 12px; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">₹0</td>
+                                <td id="rtGoldRate" style="padding: 12px; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">₹0</td>
+                                <td id="rtGoldWeight" style="padding: 12px; font-weight: 700; color: #059669; border-bottom: 1px solid #f1f5f9; font-size: 14px;">0.000 g</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="rt-footer">
+                <div class="rt-stamp">PAID</div>
+                <div style="text-align: right; width: 60%;">
+                    <p style="font-size: 14px; color: #64748b; margin-bottom: 4px;">Authorized Signatory</p>
+                    <div style="border-bottom: 1px solid #000; width: 180px; margin-left: auto; height: 30px;"></div>
+                </div>
+            </div>
+            <div class="rt-disclaimer">
+                This is a computer-generated document. It acts as proof of advance payment to ASC Jewellers.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Core Application Architecture
+         */
+
+        const Utils = {
+            formatCurrency: (num) => '₹' + Number(num).toLocaleString('en-IN'),
+            generateId: () => 'CLN-' + Date.now().toString().slice(-6),
+            getTodayDate: () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+            getDateTime: () => new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }),
+            getEl: (id) => document.getElementById(id),
+            
+            // LocalStorage calculation system metrics engine
+            getStorageMetrics: () => {
+                let maxStorageBytes = 5 * 1024 * 1024; // Standard LocalStorage Limit allocation (~5MB)
+                let stringifiedData = JSON.stringify(localStorage);
+                let currentUsedBytes = stringifiedData ? stringifiedData.length : 0;
+                
+                let usagePercentage = ((currentUsedBytes / maxStorageBytes) * 100).toFixed(2);
+                let freeSpaceBytes = maxStorageBytes - currentUsedBytes;
+                
+                // Average bill structural footprint is roughly 255 Bytes
+                let estimatedBillsRemaining = Math.max(0, Math.floor(freeSpaceBytes / 255));
+                
+                return {
+                    percentage: usagePercentage,
+                    remainingBills: estimatedBillsRemaining,
+                    usedKB: (currentUsedBytes / 1024).toFixed(1)
+                };
+            }
+        };
+
+        class AppState {
+            static getClients() {
+                return JSON.parse(localStorage.getItem('paysync_db')) || [];
+            }
+            static saveClients(data) {
+                localStorage.setItem('paysync_db', JSON.stringify(data));
+            }
+            static addClient(client) {
+                const db = this.getClients();
+                db.unshift(client);
+                this.saveClients(db);
+            }
+            static updateClientAdvance(id, newAdvance) {
+                const db = this.getClients();
+                const idx = db.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    const oldAdvance = db[idx].advance;
+                    const diff = parseFloat(newAdvance) - oldAdvance;
+                    
+                    if (!db[idx].history) {
+                        db[idx].history = [{
+                            action: 'Legacy Record', amount: oldAdvance, total: oldAdvance, date: db[idx].date
+                        }];
+                    }
+
+                    db[idx].advance = parseFloat(newAdvance);
+                    
+                    if (db[idx].goldRate && db[idx].goldRate > 0) {
+                        db[idx].goldWeight = (db[idx].advance / db[idx].goldRate) * 10;
+                    }
+                    
+                    let actionText = diff >= 0 ? 'Amount Added' : 'Amount Deducted';
+                    if (diff === 0) actionText = 'Details Reviewed';
+                    
+                    db[idx].history.push({
+                        action: actionText,
+                        amount: diff,
+                        total: parseFloat(newAdvance),
+                        goldRate: db[idx].goldRate || null,
+                        goldWeight: db[idx].goldWeight || null,
+                        date: Utils.getDateTime()
+                    });
+                    
+                    this.saveClients(db);
+                }
+            }
+            static deleteClient(id) {
+                const db = this.getClients().filter(c => c.id !== id);
+                this.saveClients(db);
+            }
+            static isDarkMode() {
+                return localStorage.getItem('paysync_theme') === 'dark';
+            }
+            static setDarkMode(isDark) {
+                localStorage.setItem('paysync_theme', isDark ? 'dark' : 'light');
+            }
+        }
+
+        class UI {
+            static showToast(msg, redirectTab = null) {
+                Utils.getEl('lblToastMsg').innerText = msg;
+                this.openModal('modalSimpleToast');
+                setTimeout(() => {
+                    this.closeModal('modalSimpleToast');
+                    if (redirectTab) App.navigate(redirectTab);
+                }, 1800);
+            }
+
+            static openModal(modalId) {
+                const modal = Utils.getEl(modalId);
+                modal.style.display = 'flex';
+                modal.offsetHeight; 
+                modal.classList.add('active');
+            }
+
+            static closeModal(modalId) {
+                const modal = Utils.getEl(modalId);
+                modal.classList.remove('active');
+                setTimeout(() => modal.style.display = 'none', 300);
+            }
+
+            static triggerSuccessAnimation(msg) {
+                Utils.getEl('lblAnimSuccessMsg').innerText = msg;
+                const svgContainer = Utils.getEl('svgContainer');
+                const svg = svgContainer.querySelector('.checkmark');
+                const newSvg = svg.cloneNode(true);
+                svgContainer.replaceChild(newSvg, svg);
+                this.openModal('modalAnimSuccess');
+            }
+
+            static renderDashboard(db) {
+                Utils.getEl('dashClientsCount').innerText = db.length;
+                const total = db.reduce((sum, c) => sum + c.advance, 0);
+                Utils.getEl('dashTotalAmount').innerText = Utils.formatCurrency(total);
+                
+                // Update Storage system variables parameters live layout metrics
+                let storage = Utils.getStorageMetrics();
+                Utils.getEl('dashStorageValue').innerText = `${storage.percentage}% Used`;
+                Utils.getEl('dashStorageRemaining').innerText = `Capacity: ~${storage.remainingBills.toLocaleString('en-IN')} More Bills Left (${storage.usedKB} KB Used)`;
+            }
+
+            static renderHistory(data) {
+                const container = Utils.getEl('containerHistory');
+                container.innerHTML = '';
+
+                if (data.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="material-icons-round">folder_open</i>
+                            <h3>No Records Found</h3>
+                            <p>No client data is currently available.</p>
+                        </div>`;
+                    return;
+                }
+
+                data.forEach(c => {
+                    let goldInfoBadge = '';
+                    if (c.goldRate && c.goldRate > 0) {
+                        goldInfoBadge = `<div style="font-size:0.8rem; margin-top:4px; color:var(--color-success); font-weight:600;"><i class="fa-solid fa-gavel"></i> Rate: ${Utils.formatCurrency(c.goldRate)} | Made: ${Number(c.goldWeight).toFixed(3)}g</div>`;
+                    }
+                    
+                    container.innerHTML += `
+                        <div class="data-card">
+                            <div class="dc-header">
+                                <div class="dc-info">
+                                    <h3>${c.name}</h3>
+                                    <div class="dc-meta"><i class="material-icons-round" style="font-size:16px;">call</i> ${c.phone}</div>
+                                    ${goldInfoBadge}
+                                </div>
+                                <div class="dc-badge">${c.date}</div>
+                            </div>
+                            <div class="dc-finance">
+                                <div class="metric-label">Total Advance</div>
+                                <div class="dc-finance-val">${Utils.formatCurrency(c.advance)}</div>
+                            </div>
+                            <div class="action-group">
+                                <button class="btn-action btn-edit" onclick="App.openEditModal('${c.id}', ${c.advance})">
+                                    <i class="material-icons-round">edit</i> Edit
+                                </button>
+                                <button class="btn-action btn-delete" onclick="App.deleteRecord('${c.id}')">
+                                    <i class="material-icons-round">delete_outline</i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            static renderReceipts(data) {
+                const container = Utils.getEl('containerReceipts');
+                container.innerHTML = '';
+
+                if (data.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="material-icons-round">receipt_long</i>
+                            <h3>No Receipts</h3>
+                            <p>No clients available to generate receipts.</p>
+                        </div>`;
+                    return;
+                }
+
+                data.forEach(c => {
+                    container.innerHTML += `
+                        <div class="receipt-card">
+                            <div class="rc-details">
+                                <h4>${c.name}</h4>
+                                <p><i class="material-icons-round" style="font-size:16px;">tag</i> ${c.id} &bull; ${Utils.formatCurrency(c.advance)}</p>
+                            </div>
+                            <div class="rc-actions">
+                                <button class="rc-btn rc-btn-wa" id="btn-wa-${c.id}" onclick="App.shareWhatsApp('${c.id}')" title="Share via WhatsApp Direct">
+                                    <i class="fab fa-whatsapp"></i>
+                                </button>
+                                <button class="rc-btn rc-btn-pdf" id="btn-pdf-${c.id}" onclick="App.openPdfConfirm('${c.id}')" title="Download Standard PDF">
+                                    <i class="material-icons-round">picture_as_pdf</i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            static renderDetailedProfile(client) {
+                Utils.getEl('detailEmptyState').style.display = 'none';
+                const container = Utils.getEl('detailContainer');
+                container.style.display = 'block';
+                
+                const historyData = client.history || [{
+                    action: 'Initial Advance (Legacy)', amount: client.advance, total: client.advance, date: client.date
+                }];
+
+                let timelineHTML = '';
+                [...historyData].reverse().forEach(entry => {
+                    let typeClass = 'initial';
+                    let sign = '';
+                    let amountColor = 'var(--color-text-main)';
+                    
+                    if(entry.action.includes('Added')) { typeClass = 'add'; sign = '+'; amountColor = 'var(--color-success)'; }
+                    else if(entry.action.includes('Deducted')) { typeClass = 'deduct'; sign = ''; amountColor = 'var(--color-danger)'; }
+
+                    let historyGoldSnippet = '';
+                    if (entry.goldRate && entry.goldRate > 0) {
+                        historyGoldSnippet = `<div style="font-size:0.8rem; margin-top:6px; color:var(--color-success); font-weight:500;">Calculated on Gold Rate: ${Utils.formatCurrency(entry.goldRate)}</div>`;
+                    }
+
+                    timelineHTML += `
+                        <div class="timeline-item ${typeClass === 'add' ? 'addition' : (typeClass === 'deduct' ? 'deduction' : '')}">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="tl-header">
+                                    <div class="tl-date"><i class="material-icons-round" style="font-size:16px;">event</i> ${entry.date}</div>
+                                    <div class="tl-action ${typeClass}">${entry.action}</div>
+                                </div>
+                                <div class="tl-body">
+                                    <div class="tl-amount-change">
+                                        <span>Amount Modified</span>
+                                        <strong style="color:${amountColor}">${sign}${Utils.formatCurrency(entry.amount)}</strong>
+                                        ${historyGoldSnippet}
+                                    </div>
+                                    <div class="tl-balance">
+                                        <span>Total Balance</span>
+                                        <strong>${Utils.formatCurrency(entry.total)}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                let detailedGoldHeaderSnippet = '';
+                if (client.goldRate && client.goldRate > 0) {
+                    detailedGoldHeaderSnippet = `<p><i class="material-icons-round" style="font-size: 18px; color:var(--color-success);">layers</i> Locked Gold: <strong>${Number(client.goldWeight).toFixed(3)} g</strong> (@ ${Utils.formatCurrency(client.goldRate)} / 10g)</p>`;
+                }
+
+                container.innerHTML = `
+                    <div class="detail-profile-card">
+                        <div class="dp-info">
+                            <h3>${client.name}</h3>
+                            <p><i class="material-icons-round" style="font-size: 18px;">call</i> ${client.phone}</p>
+                            <p><i class="material-icons-round" style="font-size: 18px;">tag</i> ${client.id}</p>
+                            ${detailedGoldHeaderSnippet}
+                        </div>
+                        <div class="dp-total">
+                            <span>Current Total Advance</span>
+                            <strong>${Utils.formatCurrency(client.advance)}</strong>
+                        </div>
+                    </div>
+                    <div class="view-header" style="margin-bottom: 16px;">
+                        <h4 style="font-size: 1.25rem; font-weight: 700;">Activity Timeline</h4>
+                    </div>
+                    <div class="timeline-container">
+                        ${timelineHTML}
+                    </div>
+                `;
+            }
+
+            static preparePdfDom(client) {
+                Utils.getEl('rtName').innerText = client.name;
+                Utils.getEl('rtPhone').innerText = client.phone;
+                Utils.getEl('rtDate').innerText = client.date;
+                Utils.getEl('rtId').innerText = client.id;
+                Utils.getEl('rtAmount').innerText = Utils.formatCurrency(client.advance);
+                
+                const goldZone = Utils.getEl('rtGoldDetailsRow');
+                if (client.goldRate && client.goldRate > 0) {
+                    Utils.getEl('rtGoldAmount').innerText = Utils.formatCurrency(client.advance);
+                    Utils.getEl('rtGoldRate').innerText = Utils.formatCurrency(client.goldRate);
+                    Utils.getEl('rtGoldWeight').innerText = Number(client.goldWeight).toFixed(3) + ' g';
+                    goldZone.style.display = 'block';
+                } else {
+                    goldZone.style.display = 'none';
+                }
+                
+                return {
+                    element: Utils.getEl('templatePdfReceipt'),
+                    filename: `ASC_Jewellers_Receipt_${client.name.replace(/\s+/g, '_')}_${client.id}.pdf`,
+                    opt: {
+                        margin: 0,
+                        filename: `ASC_Jewellers_Receipt_${client.name.replace(/\s+/g, '_')}_${client.id}.pdf`,
+                        image: { type: 'jpeg', quality: 1 },
+                        html2canvas: { scale: 2, useCORS: true, logging: false },
+                        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                    }
+                };
+            }
+        }
+
+        class Services {
+            static async downloadPdf(client, btnElement) {
+                const originalText = btnElement.innerHTML;
+                btnElement.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Generate`;
+                btnElement.disabled = true;
+
+                try {
+                    const pdfConfig = UI.preparePdfDom(client);
+                    await html2pdf().set(pdfConfig.opt).from(pdfConfig.element).save();
+                    UI.closeModal('modalConfirmPdf');
+                    UI.triggerSuccessAnimation("Standard PDF receipt has been downloaded.");
+                    App.refreshViews();
+                } catch (err) {
+                    console.error("PDF generation failed:", err);
+                    alert("An error occurred while generating the PDF.");
+                } finally {
+                    btnElement.innerHTML = originalText;
+                    btnElement.disabled = false;
+                }
+            }
+
+            static async shareToWhatsApp(client, btnElement) {
+                const originalHtml = btnElement.innerHTML;
+                btnElement.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i>`;
+                btnElement.disabled = true;
+
+                try {
+                    let phoneStr = client.phone.replace(/\D/g, '');
+                    if (phoneStr.length === 10) phoneStr = '91' + phoneStr; 
+                    
+                    let fallbackMsg = `🧾 *ASC JEWELLERS - ADVANCE RECEIPT* 🧾\n\nHello *${client.name}*,\nWe have received your advance payment. Here are the details:\n\n*Ref ID:* ${client.id}\n*Date:* ${client.date}\n*Amount Received:* ${Utils.formatCurrency(client.advance)}\n`;
+                    if (client.goldRate && client.goldRate > 0) {
+                        fallbackMsg += `*Gold Rate (10g):* ${Utils.formatCurrency(client.goldRate)}\n*Gold Allocated:* ${Number(client.goldWeight).toFixed(3)} g\n`;
+                    }
+                    fallbackMsg += `\nThank you for choosing ASC Jewellers! ✨`;
+                    
+                    window.open(`https://wa.me/${phoneStr}?text=${encodeURIComponent(fallbackMsg)}`, '_blank');
+                } catch (error) {
+                    console.error("WhatsApp routing error:", error);
+                } finally {
+                    btnElement.innerHTML = originalHtml;
+                    btnElement.disabled = false;
+                }
+            }
+        }
+
+        class App {
+            static currentReceiptId = null;
+
+            static init() {
+                this.bindEvents();
+                if (AppState.isDarkMode()) document.body.classList.add('dark-mode');
+                this.navigate('dashboard');
+            }
+
+            static bindEvents() {
+                const menuToggle = Utils.getEl('btnMenuToggle');
+                const dropdownMenu = Utils.getEl('dropdownMenu');
+                
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdownMenu.classList.toggle('active');
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('header')) dropdownMenu.classList.remove('active');
+                    if (!e.target.closest('#searchDetailInput') && !e.target.closest('#autocompleteDropdown')) {
+                        Utils.getEl('autocompleteDropdown').style.display = 'none';
+                    }
+                });
+
+                const chkAutoGold = Utils.getEl('chkAutoCalculateGold');
+                const goldFieldsBox = Utils.getEl('goldCalcFields');
+                const advanceField = Utils.getEl('inputClientAdvance');
+                const goldRateField = Utils.getEl('inputGoldRate');
+                const lblCalculatedGold = Utils.getEl('lblCalculatedGold');
+
+                const performLiveGoldCalculation = () => {
+                    const totalMoney = parseFloat(advanceField.value) || 0;
+                    const pricingTenGrams = parseFloat(goldRateField.value) || 0;
+                    if (totalMoney > 0 && pricingTenGrams > 0) {
+                        const calculatedWeight = (totalMoney / pricingTenGrams) * 10;
+                        lblCalculatedGold.innerText = calculatedWeight.toFixed(3);
+                    } else {
+                        lblCalculatedGold.innerText = '0.000';
+                    }
+                };
+
+                chkAutoGold.addEventListener('change', () => {
+                    if (chkAutoGold.checked) {
+                        goldFieldsBox.style.display = 'block';
+                        goldRateField.required = true;
+                        performLiveGoldCalculation();
+                    } else {
+                        goldFieldsBox.style.display = 'none';
+                        goldRateField.required = false;
+                        goldRateField.value = '';
+                        lblCalculatedGold.innerText = '0.000';
+                    }
+                });
+
+                advanceField.addEventListener('input', performLiveGoldCalculation);
+                goldRateField.addEventListener('input', performLiveGoldCalculation);
+
+                Utils.getEl('formAddClient').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const advanceAmt = parseFloat(Utils.getEl('inputClientAdvance').value);
+                    
+                    let rateVal = null;
+                    let weightVal = null;
+                    if (chkAutoGold.checked) {
+                        rateVal = parseFloat(goldRateField.value) || null;
+                        if (rateVal) {
+                            weightVal = (advanceAmt / rateVal) * 10;
+                        }
+                    }
+
+                    const newClient = {
+                        id: Utils.generateId(),
+                        name: Utils.getEl('inputClientName').value.trim(),
+                        phone: Utils.getEl('inputClientPhone').value.trim(),
+                        advance: advanceAmt,
+                        goldRate: rateVal,
+                        goldWeight: weightVal,
+                        date: Utils.getTodayDate(),
+                        history: [{
+                            action: 'Initial Advance',
+                            amount: advanceAmt,
+                            total: advanceAmt,
+                            goldRate: rateVal,
+                            goldWeight: weightVal,
+                            date: Utils.getDateTime()
+                        }]
+                    };
+                    AppState.addClient(newClient);
+                    e.target.reset();
+                    
+                    chkAutoGold.checked = false;
+                    goldFieldsBox.style.display = 'none';
+                    goldRateField.required = false;
+                    lblCalculatedGold.innerText = '0.000';
+
+                    UI.showToast("Record Saved Successfully!", 'history');
+                });
+
+                Utils.getEl('formUpdateClient').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = Utils.getEl('updateClientId').value;
+                    const newAdv = Utils.getEl('updateClientAdvance').value;
+                    AppState.updateClientAdvance(id, newAdv);
+                    UI.closeModal('modalUpdate');
+                    UI.showToast("Update Successful!");
+                    this.refreshViews();
+                });
+
+                Utils.getEl('searchHistory').addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    const filtered = AppState.getClients().filter(c => 
+                        c.name.toLowerCase().includes(term) || c.phone.includes(term)
+                    );
+                    UI.renderHistory(filtered);
+                });
+
+                Utils.getEl('searchReceipts').addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    const filtered = AppState.getClients().filter(c => 
+                        c.name.toLowerCase().includes(term) || c.phone.includes(term)
+                    );
+                    UI.renderReceipts(filtered);
+                });
+
+                Utils.getEl('searchDetailInput').addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase().trim();
+                    const dropdown = Utils.getEl('autocompleteDropdown');
+                    
+                    if (term.length === 0) {
+                        dropdown.style.display = 'none';
+                        Utils.getEl('detailContainer').style.display = 'none';
+                        Utils.getEl('detailEmptyState').style.display = 'block';
+                        return;
+                    }
+
+                    const matches = AppState.getClients().filter(c => 
+                        c.name.toLowerCase().includes(term) || c.phone.includes(term)
+                    );
+
+                    if (matches.length > 0) {
+                        dropdown.innerHTML = '';
+                        matches.forEach(c => {
+                            const div = document.createElement('div');
+                            div.className = 'autocomplete-item';
+                            div.innerHTML = `<span class="auto-name">${c.name}</span><span class="auto-phone"><i class="material-icons-round" style="font-size:14px;">call</i> ${c.phone}</span>`;
+                            div.onclick = () => {
+                                Utils.getEl('searchDetailInput').value = c.name;
+                                dropdown.style.display = 'none';
+                                UI.renderDetailedProfile(c);
+                            };
+                            dropdown.appendChild(div);
+                        });
+                        dropdown.style.display = 'block';
+                    } else {
+                        dropdown.innerHTML = '<div style="padding: 16px; color: var(--color-text-muted); text-align: center;">No client found.</div>';
+                        dropdown.style.display = 'block';
+                    }
+                });
+
+                Utils.getEl('importFileInput').addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        try {
+                            const importedData = JSON.parse(event.target.result);
+                            if (Array.isArray(importedData)) {
+                                AppState.saveClients(importedData);
+                                App.refreshViews();
+                                UI.showToast("Data Imported Successfully!");
+                            } else {
+                                alert("Invalid backup file format. Please use a valid JSON backup.");
+                            }
+                        } catch (err) {
+                            alert("Error reading backup file. Make sure it's a valid JSON.");
+                        }
+                        e.target.value = ''; 
+                        Utils.getEl('dropdownMenu').classList.remove('active');
+                    };
+                    reader.readAsText(file);
+                });
+            }
+
+            static navigate(viewId) {
+                document.querySelectorAll('.view-section').forEach(v => {
+                    v.classList.remove('active');
+                    v.style.animation = 'none';
+                    v.offsetHeight; 
+                    v.style.animation = null;
+                });
+                
+                Utils.getEl('view-' + viewId).classList.add('active');
+                Utils.getEl('dropdownMenu').classList.remove('active');
+                
+                if (viewId !== 'detail-history') {
+                    Utils.getEl('searchDetailInput').value = '';
+                    Utils.getEl('detailContainer').style.display = 'none';
+                    Utils.getEl('detailEmptyState').style.display = 'block';
+                }
+                
+                this.refreshViews(viewId);
+            }
+
+            static refreshViews(targetView = null) {
+                const db = AppState.getClients();
+                UI.renderDashboard(db);
+                
+                if (!targetView || targetView === 'history') UI.renderHistory(db);
+                if (!targetView || targetView === 'receipt') UI.renderReceipts(db);
+                
+                if (targetView === 'detail-history' || !targetView) {
+                    const currentSearch = Utils.getEl('searchDetailInput').value.trim();
+                    if(currentSearch) {
+                        const match = db.find(c => c.name === currentSearch);
+                        if(match) UI.renderDetailedProfile(match);
+                    }
+                }
+            }
+
+            static toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                AppState.setDarkMode(isDark);
+                UI.showToast(isDark ? "Dark Theme Enabled" : "Light Theme Enabled");
+                Utils.getEl('dropdownMenu').classList.remove('active');
+            }
+
+            static openEditModal(id, currentAdv) {
+                Utils.getEl('updateClientId').value = id;
+                Utils.getEl('updateClientAdvance').value = currentAdv;
+                UI.openModal('modalUpdate');
+            }
+
+            static deleteRecord(id) {
+                if (confirm("Are you sure you want to delete this record? This action cannot be undone.")) {
+                    AppState.deleteClient(id);
+                    this.refreshViews();
+                }
+            }
+
+            static openPdfConfirm(id) {
+                const client = AppState.getClients().find(c => c.id === id);
+                if (client) {
+                    this.currentReceiptId = id;
+                    Utils.getEl('lblConfirmPdfName').innerText = client.name;
+                    UI.openModal('modalConfirmPdf');
+                }
+            }
+
+            static executePdfDownload() {
+                const client = AppState.getClients().find(c => c.id === this.currentReceiptId);
+                const btn = Utils.getEl('btnExecutePdf');
+                if (client) Services.downloadPdf(client, btn);
+            }
+
+            static shareWhatsApp(id) {
+                const client = AppState.getClients().find(c => c.id === id);
+                const btn = Utils.getEl(`btn-wa-${id}`);
+                if (client) Services.shareToWhatsApp(client, btn);
+            }
+
+            static exportData() {
+                const data = AppState.getClients();
+                if(data.length === 0) {
+                    alert("No data to export!");
+                    return;
+                }
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ASC_Jewellers_Backup_${Utils.getTodayDate().replace(/ /g, '_')}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                UI.showToast("Backup Exported!");
+                Utils.getEl('dropdownMenu').classList.remove('active');
+            }
+
+            static clearAllData() {
+                if(confirm("⚠️ WARNING: Are you sure you want to delete ALL client records? Please make sure you have exported a backup first! This action cannot be undone.")) {
+                    localStorage.removeItem('paysync_db');
+                    this.refreshViews();
+                    UI.showToast("All Data Cleared!");
+                    Utils.getEl('dropdownMenu').classList.remove('active');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => App.init());
+
+    </script>
+</body>
+</html>
